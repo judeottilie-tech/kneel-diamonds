@@ -1,18 +1,28 @@
+import { setMetal } from './TransientState.js'
+
+const handleMetalChoice = (event) => {
+    if (event.target.name === "metal") {
+        setMetal(parseInt(event.target.value))
+    }
+}
+
 export const MetalOptions = async () => {
     const response = await fetch("http://localhost:8088/metals")
     const metals = await response.json()
 
-    let metalOptionsHTML = "<h2>Metals</h2>"
+    let metalOptionsHTML = ""
 
-      const metalStringArray = metals.map(
+    const metalStringArray = metals.map(
         (metal) => {
-          return `<div>
-              <input type='radio' name='metal' value='${metal.id}' /> ${metal.metal}
-          </div>`
+            return `<div>
+                <input type='radio' name='metal' value='${metal.id}' /> ${metal.metal}
+            </div>`
         }
     )
-    
-    const metalOptionsHTML += metalStringArray.join("")
+
+    metalOptionsHTML += metalStringArray.join("")
+
+    document.addEventListener("change", handleMetalChoice)
 
     return metalOptionsHTML
 }

@@ -1,18 +1,25 @@
 const transientState = {
-    ownsBlueJeans: false,
-    socioLocationId: 0
+    metalId: 0,
+    sizeId: 0,
+    styleId: 0
 }
 
-// Functions to modify each property of transient state
-export const setOwnsBlueJeans = (chosenOwnership) => {
-    transientState.ownsBlueJeans = chosenOwnership
+export const setMetal = (chosenMetalId) => {
+    transientState.metalId = chosenMetalId
+    console.log("Transient state updated:", transientState)
 }
 
-export const setSocioLocationId = (chosenLocation) => {
-    transientState.socioLocationId = chosenLocation
+export const setSize = (chosenSizeId) => {
+    transientState.sizeId = chosenSizeId
+    console.log("Transient state updated:", transientState)
 }
 
-export const saveSurveySubmission = async () => {
+export const setStyle = (chosenStyleId) => {
+    transientState.styleId = chosenStyleId
+    console.log("Transient state updated:", transientState)
+}
+
+export const placeOrder = async () => {
     const postOptions = {
         method: "POST",
         headers: {
@@ -21,8 +28,11 @@ export const saveSurveySubmission = async () => {
         body: JSON.stringify(transientState)
     }
 
-    const response = await fetch("http://localhost:8088/submissions", postOptions)
+    const response = await fetch("http://localhost:8088/orders", postOptions)
 
-    const newSubmissionEvent = new CustomEvent("newSubmissionCreated")
-    document.dispatchEvent(newSubmissionEvent)
+    // Broadcast that a new order was placed
+    const newOrderPlaced = new CustomEvent("newOrderPlaced")
+    document.dispatchEvent(newOrderPlaced)
+
+    console.log("Order placed!", transientState)
 }
